@@ -1,0 +1,6 @@
+# Paksa GitHub Linguist mendeteksi file kode agar bar Languages tampil
+*.py linguist-detectable=true
+*.html linguist-detectable=true
+*.css linguist-detectable=true
+*.js linguist-detectable=true
+
