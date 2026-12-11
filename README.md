@@ -18,7 +18,7 @@
 
 ## ✨ Tentang Project
 
-**Kantin Mahasiswa** (`kantin-backend`) adalah aplikasi web terintegrasi yang menghubungkan **Mahasiswa**, **Penjual (Tenant Lapak)**, dan **Admin Kantin**, lengkap dengan **Display Antrian Real-Time** untuk layar TV/monitor di area kantin.
+**Kantin Mahasiswa** (`kantin-digital`) adalah aplikasi web terintegrasi yang menghubungkan **Mahasiswa**, **Penjual (Tenant Lapak)**, dan **Admin Kantin**, lengkap dengan **Display Antrian Real-Time** untuk layar TV/monitor di area kantin.
 
 Aplikasi ini menggunakan arsitektur **Flask Blueprints** pada sisi backend, **MySQL** sebagai penyimpanan data relasional, serta **Server-Sent Events (SSE)** untuk mendorong pembaruan status pesanan dan panggilan antrian secara langsung tanpa reload halaman.
 
@@ -72,7 +72,7 @@ Aplikasi ini menggunakan arsitektur **Flask Blueprints** pada sisi backend, **My
 ## 📁 Struktur Direktori
 
 ```text
-kantin-backend/
+kantin-digital/
 ├── .gitignore                    # Daftar file/folder yang diabaikan Git (venv, __pycache__, dll.)
 ├── requirements.txt              # Daftar dependensi Python project
 ├── run.py                        # Entry point server Flask (port 5000, threaded=True)
@@ -114,8 +114,8 @@ kantin-backend/
 
 ### 2. Clone Repository
 ```bash
-git clone https://github.com/DYRAFFF/kantin-backend.git
-cd kantin-backend
+git clone https://github.com/DYRAFFF/kantin-digital.git
+cd kantin-digital
 ```
 
 ### 3. Buat Virtual Environment & Install Dependensi
