@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kantin Mahasiswa</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+        background: #f5f5f0;
+        color: #1a1a1a;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        background: #1a1a1a;
+        padding: 0 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .navbar h1 {
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+    }
+
+    .navbar h1 span { color: #f59e0b; }
+
+    .navbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-logout {
+        background: rgba(255,255,255,0.1);
+        color: white;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+        font-family: inherit;
+    }
+
+    .btn-logout:hover { background: rgba(255,255,255,0.2); }
+
+    /* PAGE TABS */
+    .page-tabs {
+        max-width: 1200px;
+        margin: 20px auto 0;
+        padding: 0 24px;
+        display: flex;
+        gap: 6px;
+    }
+
+    .page-tab {
+        padding: 9px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        background: white;
+        color: #888;
+        border: 1px solid #e5e5e5;
+        font-family: inherit;
+    }
+
+    .page-tab.active {
+        background: #1a1a1a;
+        color: white;
+        border-color: #1a1a1a;
+    }
+
+    .page-content { display: none !important; }
+.page-content.active { display: block !important; }
+
+    /* HERO LAPAK */
+    .hero-section {
+        background: #1a1a1a;
+        padding: 50px 24px;
+        text-align: center;
+        margin-bottom: 0;
+    }
+
+    .hero-section h2 {
+        color: white;
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+    }
+
+    .hero-section h2 span { color: #f59e0b; }
+
+    .hero-section p {
+        color: #888;
+        font-size: 15px;
+    }
+
+    /* LAPAK SECTION */
+    .lapak-section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 30px 24px;
+    }
+
+    .lapak-section-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+    }
+
+    /* LAPAK CARD */
+    .lapak-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 1px solid #e5e5e5;
+        transition: all 0.2s;
+    }
+
+    .lapak-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        border-color: #1a1a1a;
+    }
+
+    .lapak-card-img {
+        height: 120px;
+        background: linear-gradient(135deg, #1a1a1a, #333);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 52px;
+        position: relative;
+    }
+
+    .lapak-card-body { padding: 16px; }
+
+    .lapak-card-body h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #1a1a1a;
+    }
+
+    .lapak-card-body .desc {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 12px;
+        line-height: 1.5;
+    }
+
+    .lapak-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .lapak-menu-count {
+        font-size: 12px;
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+
+    .lapak-status {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+
+    .status-buka { background: #dcfce7; color: #16a34a; }
+    .status-tutup { background: #fee2e2; color: #dc2626; }
+
+    /* MAIN LAYOUT */
+    .main-layout {
+        display: flex;
+        max-width: 1200px;
+        margin: 20px auto;
+        gap: 20px;
+        padding: 0 24px;
+    }
+
+    .menu-section { flex: 1; }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #888;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 16px;
+        padding: 0;
+        font-family: inherit;
+        transition: color 0.2s;
+    }
+
+    .back-btn:hover { color: #1a1a1a; }
+
+    .lapak-info-bar {
+        background: white;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .lapak-info-bar .emoji { font-size: 36px; }
+
+    .lapak-info-bar h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 2px;
+    }
+
+    .lapak-info-bar p { font-size: 13px; color: #888; }
+
+    .section-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+
+    /* KATEGORI */
+    .kategori-filter {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+    }
+
+    .kategori-btn {
+        padding: 6px 14px;
+        border: 1px solid #e5e5e5;
+        border-radius: 20px;
+        background: white;
+        color: #888;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 500;
+        font-family: inherit;
+        transition: all 0.2s;
+    }
+
+    .kategori-btn.active, .kategori-btn:hover {
+        background: #1a1a1a;
+        color: white;
+        border-color: #1a1a1a;
+    }
+
+    /* MENU GRID */
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+    }
+
+    .menu-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e5e5e5;
+        transition: all 0.2s;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .menu-card-img {
+        width: 100%;
+        height: 120px;
+        background: #f5f5f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 44px;
+        overflow: hidden;
+    }
+
+    .menu-card-body { padding: 12px; }
+
+    .menu-card-body h3 {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 2px;
+        color: #1a1a1a;
+    }
+
+    .menu-card-body .kategori-tag {
+        font-size: 11px;
+        color: #aaa;
+        margin-bottom: 6px;
+    }
+
+    .menu-card-body .harga {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 4px;
+    }
+
+    .menu-card-body .stok {
+        font-size: 11px;
+        color: #aaa;
+        margin-bottom: 8px;
+    }
+
+    .btn-tambah {
+        width: 100%;
+        padding: 8px;
+        background: #1a1a1a;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        font-family: inherit;
+        transition: opacity 0.2s;
+    }
+
+    .btn-tambah:hover { opacity: 0.8; }
+
+    .btn-tambah:disabled {
+        background: #e5e5e5;
+        color: #aaa;
+        cursor: not-allowed;
+    }
+
+    /* KERANJANG */
+    .keranjang-section { width: 300px; flex-shrink: 0; }
+
+    .keranjang-box {
+        background: white;
+        border-radius: 12px;
+        padding: 18px;
+        border: 1px solid #e5e5e5;
+        position: sticky;
+        top: 80px;
+    }
+
+    .keranjang-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #1a1a1a;
+    }
+
+    .keranjang-badge {
+        background: #f59e0b;
+        color: white;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-weight: 700;
+    }
+
+    .keranjang-items { min-height: 80px; }
+
+    .keranjang-empty {
+        text-align: center;
+        color: #aaa;
+        padding: 24px 0;
+        font-size: 13px;
+    }
+
+    .keranjang-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #f5f5f0;
+        font-size: 12px;
+    }
+
+    .keranjang-item-name {
+        font-weight: 500;
+        flex: 1;
+        color: #1a1a1a;
+        font-size: 12px;
+    }
+
+    .keranjang-item-qty {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .qty-btn {
+        width: 22px;
+        height: 22px;
+        border: 1px solid #e5e5e5;
+        border-radius: 6px;
+        background: white;
+        cursor: pointer;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: inherit;
+    }
+
+    .qty-btn:hover { background: #f5f5f0; }
+
+    .keranjang-item-harga {
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-left: 8px;
+        min-width: 65px;
+        text-align: right;
+        font-size: 12px;
+    }
+
+    .keranjang-total {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #e5e5e5;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin-bottom: 6px;
+        color: #555;
+    }
+
+    .total-row.grand {
+        font-weight: 700;
+        font-size: 15px;
+        color: #1a1a1a;
+        margin-top: 4px;
+        padding-top: 8px;
+        border-top: 1px solid #e5e5e5;
+    }
+
+    .catatan-input {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        font-size: 12px;
+        resize: none;
+        margin: 10px 0;
+        outline: none;
+        font-family: inherit;
+        color: #1a1a1a;
+    }
+
+    .catatan-input:focus { border-color: #1a1a1a; }
+
+    .btn-checkout {
+        width: 100%;
+        padding: 12px;
+        background: #f59e0b;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        transition: opacity 0.2s;
+    }
+
+    .btn-checkout:hover { opacity: 0.9; }
+    .btn-checkout:disabled { background: #e5e5e5; color: #aaa; cursor: not-allowed; }
+
+    /* RIWAYAT */
+    .riwayat-section {
+        max-width: 1200px;
+        margin: 20px auto 30px;
+        padding: 0 24px;
+    }
+
+    .riwayat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 12px;
+    }
+
+    .riwayat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 16px;
+        border: 1px solid #e5e5e5;
+    }
+
+    .riwayat-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .status-badge {
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .status-menunggu { background: #fef3c7; color: #d97706; }
+    .status-diproses { background: #dbeafe; color: #2563eb; }
+    .status-siap { background: #dcfce7; color: #16a34a; }
+    .status-selesai { background: #f5f5f0; color: #888; }
+    .status-dibatalkan { background: #fee2e2; color: #dc2626; }
+
+    /* TOAST */
+    .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #1a1a1a;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        display: none;
+        z-index: 999;
+        font-weight: 500;
+    }
+
+    /* PROFIL PAGE */
+    .profil-layout {
+        max-width: 800px;
+        margin: 25px auto;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .profil-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #e5e5e5;
+    }
+
+    .profil-card h3 {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: #1a1a1a;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .profil-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin: 0 auto 12px;
+    }
+
+    .profil-nama {
+        text-align: center;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 3px;
+    }
+
+    .profil-email {
+        text-align: center;
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 14px;
+    }
+
+    .form-profil .form-group { margin-bottom: 12px; }
+
+    .form-profil label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        color: #888;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-profil input {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        font-size: 13px;
+        outline: none;
+        font-family: inherit;
+    }
+
+    .form-profil input:focus { border-color: #1a1a1a; }
+
+    .btn-simpan-profil {
+        width: 100%;
+        padding: 10px;
+        background: #1a1a1a;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 4px;
+        font-family: inherit;
+    }
+
+    .riwayat-saldo-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #f5f5f0;
+        font-size: 12px;
+    }
+
+    .tipe-topup { color: #16a34a; font-weight: 600; }
+    .tipe-pembayaran { color: #dc2626; font-weight: 600; }
+
+    /* RATING */
+    .modal-rating {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+    }
+
+    .modal-rating.open { display: flex; }
+
+    .modal-rating-box {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        width: 400px;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .modal-rating-box h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #1a1a1a;
+    }
+
+    .bintang-input {
+        display: flex;
+        gap: 6px;
+        margin: 14px 0;
+    }
+
+    .bintang-input span {
+        font-size: 28px;
+        cursor: pointer;
+        transition: transform 0.1s;
+        filter: grayscale(1);
+    }
+
+    .bintang-input span.aktif,
+    .bintang-input span:hover {
+        filter: grayscale(0);
+        transform: scale(1.15);
+    }
+
+    .ulasan-input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        font-size: 13px;
+        resize: none;
+        outline: none;
+        margin-bottom: 14px;
+        font-family: inherit;
+    }
+
+    .ulasan-input:focus { border-color: #1a1a1a; }
+
+    .rating-list { margin-top: 14px; }
+
+    .rating-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #f5f5f0;
+    }
+
+    .rating-item-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 3px;
+    }
+
+    .rating-item-nama { font-weight: 600; font-size: 13px; }
+    .rating-item-tgl { font-size: 11px; color: #aaa; }
+    .rating-item-bintang { color: #f59e0b; font-size: 13px; }
+    .rating-item-ulasan { font-size: 12px; color: #888; margin-top: 3px; }
+
+    .avg-rating {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        background: #fef3c7;
+        border-radius: 10px;
+        margin-bottom: 14px;
+    }
+
+    .avg-rating .angka { font-size: 30px; font-weight: 800; color: #d97706; }
+    .avg-rating .bintang-display { font-size: 18px; }
+    .avg-rating .total { font-size: 11px; color: #888; }
+
+    /* QRIS */
+    .modal-qris-checkout {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9998;
+    }
+
+    .modal-qris-checkout.open { display: flex; }
+
+    .qris-checkout-box {
+        background: white;
+        border-radius: 20px;
+        padding: 28px;
+        width: 340px;
+        text-align: center;
+    }
+
+    .qris-checkout-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .qris-total { font-size: 28px; font-weight: 800; color: #1a1a1a; margin: 10px 0; }
+    .qris-scan-label { font-size: 12px; color: #888; margin-bottom: 8px; }
+    .qris-bank-icons { font-size: 12px; color: #aaa; margin-bottom: 14px; }
+    .qris-timer-text { font-size: 13px; color: #dc2626; font-weight: 600; margin: 8px 0; }
+
+    /* STRUK */
+    .modal-struk {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+    }
+
+    .modal-struk.open { display: flex; }
+
+    .struk-box {
+        background: white;
+        border-radius: 16px;
+        width: 320px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .struk-header {
+        background: #1a1a1a;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .struk-header h3 { font-size: 15px; font-weight: 700; }
+    .struk-header p { font-size: 12px; opacity: 0.6; margin-top: 2px; }
+
+    .struk-body { padding: 18px; font-size: 13px; }
+
+    .struk-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        color: #555;
+        font-size: 12px;
+    }
+
+    .struk-row.bold { font-weight: 700; color: #1a1a1a; font-size: 14px; }
+    .struk-divider { border: none; border-top: 1px dashed #e5e5e5; margin: 10px 0; }
+
+    .struk-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        font-size: 12px;
+    }
+
+    .struk-item-nama { color: #1a1a1a; flex: 1; font-weight: 500; }
+    .struk-item-qty { color: #aaa; margin: 0 8px; }
+    .struk-item-harga { color: #1a1a1a; font-weight: 600; }
+
+    .struk-nomor-antrian {
+        background: #fef3c7;
+        border: 2px dashed #f59e0b;
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+        margin: 12px 0;
+    }
+
+    .struk-nomor-antrian .label { font-size: 11px; color: #888; }
+    .struk-nomor-antrian .nomor { font-size: 36px; font-weight: 900; color: #d97706; line-height: 1.1; }
+
+    .struk-footer {
+        padding: 14px 18px;
+        text-align: center;
+        border-top: 1px dashed #e5e5e5;
+    }
+
+    .btn-tutup-struk {
+        width: 100%;
+        padding: 11px;
+        background: #1a1a1a;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    .struk-thanks { font-size: 12px; color: #aaa; margin-top: 8px; }
+
+    /* ANTRIAN POPUP */
+    .antrian-popup {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+    }
+
+    .antrian-popup.open { display: flex; }
+
+    .antrian-box {
+        background: white;
+        border-radius: 20px;
+        padding: 36px;
+        text-align: center;
+        max-width: 320px;
+        width: 90%;
+        animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .antrian-icon { font-size: 44px; margin-bottom: 8px; }
+    .antrian-label { font-size: 13px; color: #888; margin-bottom: 6px; }
+
+    .antrian-nomor {
+        font-size: 60px;
+        font-weight: 900;
+        color: #1a1a1a;
+        line-height: 1;
+        margin-bottom: 8px;
+    }
+
+    .antrian-info { font-size: 13px; color: #888; margin-bottom: 22px; line-height: 1.6; }
+
+    .btn-tutup-antrian {
+        padding: 11px 28px;
+        background: #1a1a1a;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    /* ANIMASI */
+    @keyframes popIn {
+        0% { transform: scale(0.85); opacity: 0; }
+        70% { transform: scale(1.02); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes slideInRight {
+        from { transform: translateX(100px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* PRINT */
+    @media print {
+        body > *:not(#modal-struk) { display: none !important; }
+        .modal-struk { position: static !important; background: none !important; display: block !important; }
+        .struk-box { box-shadow: none !important; border-radius: 0 !important; width: 100% !important; max-height: none !important; animation: none !important; }
+        .btn-tutup-struk { display: none !important; }
+        .struk-thanks { display: none !important; }
+        #btn-print-struk { display: none !important; }
+        @page { size: 80mm auto; margin: 0; }
+    }
+
+    /* MODAL OPSI MENU */
+.modal-opsi-pembeli {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+}
+
+.modal-opsi-pembeli.open { display: flex; }
+
+.modal-opsi-box {
+    background: white;
+    border-radius: 16px;
+    width: 380px;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: popIn 0.3s ease;
+}
+
+.opsi-header {
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.opsi-header h3 { font-size: 16px; font-weight: 700; }
+.opsi-header p { font-size: 13px; color: #888; margin-top: 3px; }
+
+.opsi-grup {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.opsi-grup-nama {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.opsi-pilihan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.opsi-pilihan-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid #e5e5e5;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.opsi-pilihan-item:hover { border-color: #1a1a1a; background: #fafafa; }
+.opsi-pilihan-item.dipilih { border-color: #f59e0b; background: #fffbeb; }
+
+.opsi-pilihan-item input[type="checkbox"] { accent-color: #f59e0b; width: 16px; height: 16px; }
+
+.opsi-pilihan-nama { flex: 1; font-size: 13px; font-weight: 500; }
+.opsi-pilihan-harga { font-size: 12px; color: #f59e0b; font-weight: 600; }
+
+.opsi-footer {
+    padding: 16px 20px;
+    display: flex;
+    gap: 8px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1>Kantin <span>Mahasiswa</span></h1>
+    <div class="navbar-right">
+
+        <!-- Notifikasi -->
+        <div style="position:relative">
+            <div onclick="toggleDropdown('notif')" style="
+                cursor:pointer;width:38px;height:38px;border-radius:50%;
+                background:rgba(255,255,255,0.2);display:flex;align-items:center;
+                justify-content:center;font-size:18px;position:relative">
+                🔔
+                <span id="notif-count" style="
+                    position:absolute;top:-2px;right:-2px;
+                    background:#ef4444;color:white;font-size:9px;
+                    width:15px;height:15px;border-radius:50%;
+                    display:none;align-items:center;justify-content:center">0</span>
+            </div>
+            <!-- Dropdown Notifikasi -->
+            <div id="dropdown-notif" style="
+                display:none;position:absolute;top:48px;right:0;
+                background:white;border-radius:14px;width:320px;
+                box-shadow:0 10px 40px rgba(0,0,0,0.2);z-index:999;overflow:hidden">
+                <div style="padding:14px 16px;border-bottom:1px solid #f0f0f0;
+                    font-weight:700;font-size:14px;color:#333">
+                    🔔 Notifikasi Pesanan
+                </div>
+                <div id="notif-dropdown-list" style="max-height:300px;overflow-y:auto;padding:8px">
+                    <p style="color:#aaa;font-size:13px;text-align:center;padding:20px">
+                        Belum ada notifikasi
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profil -->
+        <div style="position:relative">
+            <div onclick="toggleDropdown('profil')" style="
+                cursor:pointer;display:flex;align-items:center;gap:8px;
+                background:rgba(255,255,255,0.2);padding:6px 12px;
+                border-radius:20px">
+               <div style="width:28px;height:28px;border-radius:50%;
+    background:rgba(255,255,255,0.3);display:flex;
+    align-items:center;justify-content:center;font-size:14px">
+    👤
+</div>
+                <span style="color:white;font-size:13px;font-weight:500" id="user-nama">-</span>
+                <span style="color:white;font-size:10px;opacity:0.7">▼</span>
+            </div>
+            <!-- Dropdown Profil -->
+            <div id="dropdown-profil" style="
+                display:none;position:absolute;top:48px;right:0;
+                background:white;border-radius:14px;width:280px;
+                box-shadow:0 10px 40px rgba(0,0,0,0.2);z-index:999;overflow:hidden">
+
+                <!-- Header profil -->
+                <div style="background:#1a1a1a;
+                    padding:24px 20px;text-align:center;color:white">
+                    <div style="width:56px;height:56px;border-radius:50%;
+    background:rgba(245,158,11,0.2);display:flex;align-items:center;
+    justify-content:center;font-size:24px;margin:0 auto 10px">👤</div>
+                    <div style="font-weight:700;font-size:15px" id="dp-nama">-</div>
+                    <div style="font-size:12px;opacity:0.5;margin-top:2px" id="dp-email">-</div>
+                </div>
+
+                <!-- Edit profil -->
+                <div style="padding:15px">
+                    <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:8px">
+                        ✏️ Edit Profil
+                    </div>
+                    <input type="text" id="dp-input-nama" placeholder="Nama lengkap"
+                        style="width:100%;padding:8px 10px;border:2px solid #eee;
+                        border-radius:8px;font-size:13px;outline:none;margin-bottom:8px">
+                    <input type="email" id="dp-input-email" placeholder="Email"
+                        style="width:100%;padding:8px 10px;border:2px solid #eee;
+                        border-radius:8px;font-size:13px;outline:none;margin-bottom:8px">
+                    <button onclick="simpanProfilDropdown()" style="
+                        width:100%;padding:9px;background:#1a1a1a;
+                        color:white;border:none;border-radius:8px;font-size:13px;
+                        font-weight:600;cursor:pointer;margin-bottom:10px;font-family:inherit">
+                        💾 Simpan
+                    </button>
+
+                    <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:8px">
+                        🔒 Ganti Password
+                    </div>
+                    <input type="password" id="dp-pw-lama" placeholder="Password lama"
+                        style="width:100%;padding:8px 10px;border:2px solid #eee;
+                        border-radius:8px;font-size:13px;outline:none;margin-bottom:6px">
+                    <input type="password" id="dp-pw-baru" placeholder="Password baru"
+                        style="width:100%;padding:8px 10px;border:2px solid #eee;
+                        border-radius:8px;font-size:13px;outline:none;margin-bottom:6px">
+                    <input type="password" id="dp-pw-konfirm" placeholder="Konfirmasi password baru"
+                        style="width:100%;padding:8px 10px;border:2px solid #eee;
+                        border-radius:8px;font-size:13px;outline:none;margin-bottom:8px">
+                    <button onclick="gantiPasswordDropdown()" style="
+                        width:100%;padding:9px;background:#f5f5f0;color:#555;
+                        border:none;border-radius:8px;font-size:13px;
+                        font-weight:600;cursor:pointer;margin-bottom:10px;font-family:inherit">
+                        🔑 Ganti Password
+                    </button>
+
+                    <button onclick="logout()" style="
+                        width:100%;padding:9px;background:#fee2e2;color:#dc2626;
+                        border:none;border-radius:8px;font-size:13px;
+                        font-weight:600;cursor:pointer">
+                        🚪 Keluar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</nav>
+
+<!-- PAGE TABS -->
+<div class="page-tabs">
+    <div class="page-tab active" onclick="showPage('menu')">🍽️ Menu</div>
+    <div class="page-tab" onclick="showPage('riwayat')">📋 Riwayat Pesanan</div>
+</div>
+
+<!-- HALAMAN MENU -->
+<div id="page-menu" class="page-content active">
+<div id="view-lapak">
+    <div style="max-width:1100px;margin:30px auto;padding:0 24px">
+        <div style="margin-bottom:20px">
+            <h2 style="font-size:24px;font-weight:800;color:#1a1a1a;margin-bottom:4px">
+                Mau makan apa hari ini? 
+            </h2>
+            <p style="font-size:14px;color:#888">
+                Pilih lapak favoritmu dan pesan dalam hitungan detik
+            </p>
+        </div>
+        <div id="lapak-grid"></div>
+    </div>
+</div>
+
+    <!-- Menu Lapak -->
+    <div id="view-menu" style="display:none">
+        <div class="main-layout">
+            <div class="menu-section">
+                <!-- Tombol back -->
+                <button onclick="kembaliLapak()" style="
+    display:inline-flex;align-items:center;gap:8px;
+    background:white;border:1.5px solid #e5e5e5;
+    color:#1a1a1a;padding:9px 16px;border-radius:10px;
+    cursor:pointer;font-size:13px;font-weight:600;
+    font-family:inherit;margin-bottom:16px;
+    transition:all 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.06)"
+    onmouseover="this.style.borderColor='#1a1a1a'"
+    onmouseout="this.style.borderColor='#e5e5e5'">
+    🏠 Kembali ke Beranda
+</button>
+
+                <div class="lapak-info-bar">
+    <div class="emoji" id="lapak-emoji">🏪</div>
+    <div>
+        <h3 id="lapak-nama-display">-</h3>
+        <p id="lapak-desc-display">-</p>
+    </div>
+</div>
+
+                <div class="section-title">Menu Tersedia</div>
+                <div class="kategori-filter" id="kategori-filter">
+                    <button class="kategori-btn active" onclick="filterKategori(0, this)">Semua</button>
+                </div>
+                <div class="menu-grid" id="menu-grid">
+                    <p style="color:#aaa">Memuat menu...</p>
+                </div>
+            </div>
+
+            <!-- Keranjang -->
+            <div class="keranjang-section">
+                <div class="keranjang-box">
+                    <div class="keranjang-title">
+                        🛒 Keranjang
+                        <span class="keranjang-badge" id="keranjang-count">0</span>
+                    </div>
+                    <div class="keranjang-items" id="keranjang-items">
+                        <div class="keranjang-empty">Keranjang masih kosong</div>
+                    </div>
+                    <div class="keranjang-total" id="keranjang-total" style="display:none">
+                        <div class="total-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">Rp 0</span>
+                        </div>
+                        <div class="total-row grand">
+                            <span>Total</span>
+                            <span id="grand-total">Rp 0</span>
+                        </div>
+                        <textarea class="catatan-input" id="catatan" rows="2"
+                            placeholder="Catatan pesanan (opsional)..."></textarea>
+                        <div style="margin:12px 0 8px">
+                            <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:8px">
+                                💳 Metode Pembayaran:
+                            </div>
+                            <div style="display:flex;gap:8px">
+                                <div id="pilih-cash" onclick="pilihMetode('cash')"
+                                    style="flex:1;padding:10px;border:2px solid #667eea;border-radius:10px;
+                                    text-align:center;cursor:pointer;background:#667eea;color:white;
+                                    font-size:13px;font-weight:600;transition:all 0.2s">
+                                    💵 Cash
+                                </div>
+                                <div id="pilih-qris" onclick="pilihMetode('qris')"
+                                    style="flex:1;padding:10px;border:2px solid #eee;border-radius:10px;
+                                    text-align:center;cursor:pointer;background:white;color:#888;
+                                    font-size:13px;font-weight:600;transition:all 0.2s">
+                                    📱 QRIS
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-checkout" id="btn-checkout" onclick="checkout()">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </div>
+</div>
+</div>
+
+<!-- HALAMAN RIWAYAT -->
+<div id="page-riwayat" class="page-content">
+    <div class="riwayat-section">
+        <div class="section-title" style="margin-top:20px">Riwayat Pesanan</div>
+        <div class="riwayat-grid" id="riwayat-grid">
+            <p style="color:#aaa">Memuat riwayat...</p>
+        </div>
+    </div>
+</div>
+
+<!-- HALAMAN PROFIL -->
+<div id="page-profil" class="page-content">
+    <div class="profil-layout">
+
+        <!-- Kartu Info -->
+        <div class="profil-card" style="grid-column: 1 / -1; display:flex; gap:30px; align-items:flex-start">
+            <div style="flex-shrink:0">
+                <div class="profil-avatar">👤</div>
+                <div class="profil-nama" id="profil-nama-display">-</div>
+                <div class="profil-email" id="profil-email-display">-</div>
+                <div class="profil-saldo-box">
+                    <div class="label">Saldo Kamu</div>
+                    <div class="nilai" id="profil-saldo-display">Rp 0</div>
+                </div>
+            </div>
+            <div style="flex:1">
+                <h3>✏️ Edit Profil</h3>
+                <div class="form-profil">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="input-profil-nama" placeholder="Nama kamu">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="input-profil-email" placeholder="Email kamu">
+                    </div>
+                    <button class="btn-simpan-profil" onclick="simpanProfil()">
+                        💾 Simpan Perubahan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ganti Password -->
+        <div class="profil-card">
+            <h3>🔒 Ganti Password</h3>
+            <div class="form-profil">
+                <div class="form-group">
+                    <label>Password Lama</label>
+                    <input type="password" id="input-pw-lama" placeholder="Password saat ini">
+                </div>
+                <div class="form-group">
+                    <label>Password Baru</label>
+                    <input type="password" id="input-pw-baru" placeholder="Password baru">
+                </div>
+                <div class="form-group">
+                    <label>Konfirmasi Password Baru</label>
+                    <input type="password" id="input-pw-konfirm" placeholder="Ulangi password baru">
+                </div>
+                <button class="btn-simpan-profil" onclick="gantiPassword()">
+                    🔑 Ganti Password
+                </button>
+            </div>
+        </div>
+
+        <!-- Riwayat Saldo -->
+        <div class="profil-card">
+            <h3>💰 Riwayat Saldo</h3>
+            <div id="riwayat-saldo-list">
+                <p style="color:#aaa;font-size:13px">Memuat...</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP QRIS CHECKOUT -->
+<div class="modal-qris-checkout" id="modal-qris-checkout">
+    <div class="qris-checkout-box">
+        <h3>📱 Pembayaran QRIS</h3>
+        <div class="qris-total" id="qris-checkout-total">Rp 0</div>
+        <div class="qris-scan-label">Scan QR di bawah untuk membayar</div>
+
+        <div style="border:3px solid #667eea;border-radius:12px;padding:10px;display:inline-block;margin:8px 0">
+            <div style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;
+                border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;margin-bottom:8px">
+                ⚡ QRIS — Kantin Mahasiswa
+            </div>
+            <svg width="160" height="160" viewBox="0 0 180 180">
+                <rect width="180" height="180" fill="white"/>
+                <rect x="10" y="10" width="50" height="50" fill="none" stroke="#333" stroke-width="4"/>
+                <rect x="18" y="18" width="34" height="34" fill="#333"/>
+                <rect x="120" y="10" width="50" height="50" fill="none" stroke="#333" stroke-width="4"/>
+                <rect x="128" y="18" width="34" height="34" fill="#333"/>
+                <rect x="10" y="120" width="50" height="50" fill="none" stroke="#333" stroke-width="4"/>
+                <rect x="18" y="128" width="34" height="34" fill="#333"/>
+                <rect x="70" y="10" width="8" height="8" fill="#333"/>
+                <rect x="82" y="10" width="8" height="8" fill="#333"/>
+                <rect x="94" y="10" width="8" height="8" fill="#333"/>
+                <rect x="70" y="22" width="8" height="8" fill="#333"/>
+                <rect x="94" y="22" width="8" height="8" fill="#333"/>
+                <rect x="70" y="34" width="8" height="8" fill="#333"/>
+                <rect x="82" y="34" width="8" height="8" fill="#333"/>
+                <rect x="94" y="34" width="8" height="8" fill="#333"/>
+                <rect x="70" y="46" width="8" height="8" fill="#333"/>
+                <rect x="70" y="58" width="8" height="8" fill="#333"/>
+                <rect x="82" y="58" width="8" height="8" fill="#333"/>
+                <rect x="106" y="58" width="8" height="8" fill="#333"/>
+                <rect x="10" y="70" width="8" height="8" fill="#333"/>
+                <rect x="22" y="70" width="8" height="8" fill="#333"/>
+                <rect x="46" y="70" width="8" height="8" fill="#333"/>
+                <rect x="70" y="70" width="8" height="8" fill="#333"/>
+                <rect x="94" y="70" width="8" height="8" fill="#333"/>
+                <rect x="118" y="70" width="8" height="8" fill="#333"/>
+                <rect x="142" y="70" width="8" height="8" fill="#333"/>
+                <rect x="154" y="70" width="8" height="8" fill="#333"/>
+                <rect x="10" y="82" width="8" height="8" fill="#333"/>
+                <rect x="34" y="82" width="8" height="8" fill="#333"/>
+                <rect x="58" y="82" width="8" height="8" fill="#333"/>
+                <rect x="82" y="82" width="8" height="8" fill="#333"/>
+                <rect x="106" y="82" width="8" height="8" fill="#333"/>
+                <rect x="130" y="82" width="8" height="8" fill="#333"/>
+                <rect x="154" y="82" width="8" height="8" fill="#333"/>
+                <rect x="22" y="94" width="8" height="8" fill="#333"/>
+                <rect x="46" y="94" width="8" height="8" fill="#333"/>
+                <rect x="70" y="94" width="8" height="8" fill="#333"/>
+                <rect x="94" y="94" width="8" height="8" fill="#333"/>
+                <rect x="118" y="94" width="8" height="8" fill="#333"/>
+                <rect x="142" y="94" width="8" height="8" fill="#333"/>
+                <rect x="118" y="118" width="8" height="8" fill="#333"/>
+                <rect x="130" y="118" width="8" height="8" fill="#333"/>
+                <rect x="154" y="118" width="8" height="8" fill="#333"/>
+                <rect x="118" y="130" width="8" height="8" fill="#333"/>
+                <rect x="142" y="130" width="8" height="8" fill="#333"/>
+                <rect x="118" y="142" width="8" height="8" fill="#333"/>
+                <rect x="130" y="142" width="8" height="8" fill="#333"/>
+                <rect x="154" y="142" width="8" height="8" fill="#333"/>
+                <rect x="118" y="154" width="8" height="8" fill="#333"/>
+                <rect x="154" y="154" width="8" height="8" fill="#333"/>
+            </svg>
+        </div>
+
+        <div class="qris-bank-icons">BCA · BRI · BNI · Mandiri · GoPay · OVO · DANA</div>
+        <div class="qris-timer-text" id="qris-checkout-timer">⏱ Berlaku: 05:00</div>
+
+        <button onclick="konfirmasiQRIS()"
+            style="width:100%;padding:12px;background:linear-gradient(135deg,#16a34a,#15803d);
+            color:white;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer">
+            ✅ Saya Sudah Bayar
+        </button>
+        <button onclick="batalQRIS()"
+            style="width:100%;padding:10px;background:#f0f0f0;color:#555;border:none;
+            border-radius:10px;font-size:13px;cursor:pointer;margin-top:8px">
+            Batal
+        </button>
+    </div>
+</div>
+
+<!-- STRUK DIGITAL -->
+<div class="modal-struk" id="modal-struk">
+    <div class="struk-box">
+        <div class="struk-header">
+            <h3>🍜 Kantin Mahasiswa</h3>
+            <p id="struk-tanggal">-</p>
+        </div>
+        <div class="struk-body">
+            <div class="struk-row">
+                <span>No. Order</span>
+                <span id="struk-order-id">-</span>
+            </div>
+            <div class="struk-row">
+                <span>Pelanggan</span>
+                <span id="struk-nama">-</span>
+            </div>
+            <div class="struk-row">
+                <span>Pembayaran</span>
+                <span id="struk-metode">-</span>
+            </div>
+
+            <hr class="struk-divider">
+
+            <div id="struk-items"></div>
+
+            <hr class="struk-divider">
+
+            <div class="struk-row bold">
+                <span>TOTAL</span>
+                <span id="struk-total">-</span>
+            </div>
+
+            <div class="struk-nomor-antrian">
+                <div class="label">🎟️ Nomor Antrian</div>
+                <div class="nomor" id="struk-nomor-antrian">-</div>
+                <div style="font-size:11px;color:#888;margin-top:2px">
+                    Tunjukkan saat ambil pesanan
+                </div>
+            </div>
+
+            <div id="struk-catatan-box" style="display:none;font-size:12px;color:#888;text-align:center">
+                📝 Catatan: <span id="struk-catatan"></span>
+            </div>
+        </div>
+        <div class="struk-footer">
+            <div style="display:flex;gap:8px;margin-bottom:8px">
+                <button class="btn-tutup-struk" onclick="tutupStruk()"
+                    style="flex:1">
+                    👍 Oke, Siap!
+                </button>
+                <button id="btn-print-struk" onclick="printStruk()"
+                    style="flex:1;padding:11px;background:#f0f4ff;color:#667eea;
+                    border:2px solid #667eea;border-radius:10px;font-size:14px;
+                    font-weight:600;cursor:pointer">
+                    🖨️ Print
+                </button>
+            </div>
+            <div class="struk-thanks">Terima kasih sudah makan di sini! 😊</div>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP NOMOR ANTRIAN -->
+<div class="antrian-popup" id="antrian-popup">
+    <div class="antrian-box">
+        <div class="antrian-icon">🎟️</div>
+        <div class="antrian-label">Nomor Antrian Kamu</div>
+        <div class="antrian-nomor" id="antrian-nomor-display">A-000</div>
+        <div class="antrian-info">
+            Tunjukkan nomor ini saat mengambil pesanan.<br>
+            Pantau status pesanan di tab <strong>Riwayat Pesanan</strong>.
+        </div>
+        <button class="btn-tutup-antrian" onclick="tutupAntrianPopup()">
+            Oke, Mengerti! 👍
+        </button>
+    </div>
+</div>
+
+<!-- MODAL OPSI MENU PEMBELI -->
+<div class="modal-opsi-pembeli" id="modal-opsi-pembeli">
+    <div class="modal-opsi-box">
+        <div class="opsi-header">
+            <h3 id="opsi-menu-nama-pembeli">Pilih Opsi</h3>
+            <p id="opsi-menu-harga-base">Rp 0</p>
+        </div>
+        <div id="opsi-grup-container"></div>
+        <div class="opsi-footer">
+            <button onclick="tutupModalOpsiPembeli()"
+                style="flex:1;padding:11px;background:#f5f5f0;color:#555;border:none;
+                border-radius:10px;cursor:pointer;font-size:13px;font-family:inherit">
+                Batal
+            </button>
+            <button onclick="konfirmasiOpsiPembeli()"
+                style="flex:2;padding:11px;background:#1a1a1a;color:white;border:none;
+                border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit"
+                id="btn-konfirmasi-opsi">
+                Tambah ke Keranjang
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL RATING -->
+<div class="modal-rating" id="modal-rating">
+    <div class="modal-rating-box">
+        <h3 id="rating-menu-nama">Rating Menu</h3>
+        <input type="hidden" id="rating-menu-id">
+
+        <div class="avg-rating" id="avg-rating-box">
+            <div class="angka" id="avg-angka">0</div>
+            <div>
+                <div class="bintang-display" id="avg-bintang">☆☆☆☆☆</div>
+                <div class="total" id="avg-total">0 ulasan</div>
+            </div>
+        </div>
+
+        <div style="font-weight:600;font-size:14px;margin-bottom:8px">Beri Penilaianmu:</div>
+        <div class="bintang-input" id="bintang-input">
+            <span onclick="pilihBintang(1)">⭐</span>
+            <span onclick="pilihBintang(2)">⭐</span>
+            <span onclick="pilihBintang(3)">⭐</span>
+            <span onclick="pilihBintang(4)">⭐</span>
+            <span onclick="pilihBintang(5)">⭐</span>
+        </div>
+        <textarea class="ulasan-input" id="input-ulasan" rows="3"
+            placeholder="Tulis ulasanmu (opsional)..."></textarea>
+        <div style="display:flex;gap:10px">
+            <button onclick="tutupModalRating()" style="flex:1;padding:10px;border:none;background:#f0f0f0;border-radius:8px;cursor:pointer">Batal</button>
+            <button onclick="kirimRating()" style="flex:2;padding:10px;border:none;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:8px;cursor:pointer;font-weight:600">Kirim Rating</button>
+        </div>
+
+        <div class="rating-list" id="rating-list"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    const API = 'http://localhost:5000/api';
+    let user = JSON.parse(localStorage.getItem('user'));
+    let keranjang = [];
+    let lapakAktif = null;
+let semuaMenuLapak = [];
+const lapakEmoji = ['🍜','🍗','🍱','🥤','🍔','🌮','🍕','🍣'];
+    let semuaMenu = [];
+
+    // Cek login
+    if (!user) window.location.href = 'login.html';
+
+    // Tampilkan info user
+    document.getElementById('user-nama').textContent = user.nama;
+
+    function formatRupiah(angka) {
+        return 'Rp ' + Number(angka).toLocaleString('id-ID');
+    }
+
+    function showToast(msg, warna = '#333') {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.background = warna;
+        t.style.display = 'block';
+        setTimeout(() => t.style.display = 'none', 3000);
+    }
+
+    function showPage(page) {
+    document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(`page-${page}`).classList.add('active');
+    event.target.classList.add('active');
+    if (page === 'menu') loadLapak();
+    if (page === 'riwayat') loadRiwayat();
+    if (page === 'profil') loadProfil();
+}
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = 'login.html';
+    }
+
+    // LOAD MENU
+    async function loadMenu() {
+    if (lapakAktif) {
+        await loadMenuLapak(lapakAktif);
+    } else {
+        loadLapak();
+    }
+}
+
+    async function loadKategori() {
+    try {
+        // Cek kalau sudah pernah dimuat, skip
+        if (document.querySelectorAll('.kategori-btn').length > 1) return;
+
+        const res = await fetch(`${API}/kategori`);
+        const kategori = await res.json();
+        const filter = document.getElementById('kategori-filter');
+        kategori.forEach(k => {
+            const btn = document.createElement('button');
+            btn.className = 'kategori-btn';
+            btn.textContent = k.nama;
+            btn.onclick = () => filterKategori(k.id, btn);
+            filter.appendChild(btn);
+        });
+    } catch (e) {}
+}
+
+    function filterKategori(id, btn) {
+    document.querySelectorAll('.kategori-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (id === 0) {
+        tampilkanMenu(semuaMenuLapak);
+    } else {
+        tampilkanMenu(semuaMenuLapak.filter(m => m.kategori_id === id));
+    }
+}
+
+    function getMenuEmoji(kategoriNama) {
+        const map = { 'Makanan Berat': '🍱', 'Snack': '🍟', 'Minuman': '🥤', 'Paket Hemat': '🎁' };
+        return map[kategoriNama] || '🍽️';
+    }
+
+    function tampilkanMenu(list) {
+        const grid = document.getElementById('menu-grid');
+        if (list.length === 0) {
+            grid.innerHTML = '<p style="color:#aaa">Tidak ada menu</p>';
+            return;
+        }
+        grid.innerHTML = list.map(m => `
+            <div class="menu-card">
+                <div class="menu-card-img">
+    ${m.foto
+        ? `<img src="http://localhost:5000/api/foto/${m.foto}"
+               style="width:100%;height:100%;object-fit:cover"
+               onerror="this.parentElement.innerHTML='${getMenuEmoji(m.kategori_nama)}'">`
+        : getMenuEmoji(m.kategori_nama)
+    }
+</div>
+                <div class="menu-card-body">
+                        <h3>${m.nama}</h3>
+                        <div class="kategori-tag">${m.kategori_nama || '-'}</div>
+                        ${m.deskripsi ? `<div style="font-size:11px;color:#888;margin-bottom:6px;line-height:1.4">${m.deskripsi}</div>` : ''}
+                        <div class="harga">${formatRupiah(m.harga)}</div>
+                        <div class="stok">Stok: ${m.stok}</div>
+                    <div style="color:#f59e0b;font-size:13px;margin-bottom:4px">
+                        ${m.avg_rating ? '⭐'.repeat(Math.round(m.avg_rating)) + ` ${m.avg_rating}` : '☆ Belum ada rating'}
+                    </div>
+                    <button class="btn-tambah"
+                        ${!m.tersedia || m.stok === 0 ? 'disabled' : ''}
+                        onclick="tambahKeKeranjang(${m.id}, '${m.nama}', ${m.harga})">
+                        ${!m.tersedia || m.stok === 0 ? 'Habis' : '+ Tambah'}
+                    </button>
+                    <button onclick="bukaRating(${m.id}, '${m.nama}')"
+                        style="width:100%;margin-top:5px;padding:6px;border:2px solid #667eea;background:white;color:#667eea;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600">
+                        ⭐ Lihat Ulasan
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // KERANJANG
+    async function tambahKeKeranjang(id, nama, harga) {
+        const menuData = semuaMenuLapak.find(m => m.id === id);
+        const stokTersedia = menuData ? menuData.stok : 0;
+        const existing = keranjang.find(k => k.id === id);
+        const qtySaatIni = existing ? existing.qty : 0;
+
+        if (qtySaatIni + 1 > stokTersedia) {
+            showToast(`⚠️ Stok ${nama} tidak cukup! Tersisa ${stokTersedia}`, '#d97706');
+            return;
+        }
+
+        // Cek apakah menu punya opsi
+        const res = await fetch(`${API}/menu/${id}/opsi`);
+        const grups = await res.json();
+
+        if (grups.length > 0) {
+            // Tampilkan popup pilih opsi dulu
+            bukaModalOpsiPembeli(id, nama, harga, grups);
+        } else {
+            // Langsung masuk keranjang
+            masukKeranjang(id, nama, harga, []);
+        }
+    }
+
+    function masukKeranjang(id, nama, harga, opsiDipilih) {
+        const totalHargaTambahan = opsiDipilih.reduce((s, o) => s + o.harga_tambahan, 0);
+        const hargaFinal = harga + totalHargaTambahan;
+        const labelOpsi = opsiDipilih.map(o => o.nama).join(', ');
+
+        const existing = keranjang.find(k => k.id === id && k.labelOpsi === labelOpsi);
+        if (existing) {
+            existing.qty++;
+        } else {
+            keranjang.push({
+                id, nama, harga: hargaFinal, qty: 1,
+                opsi: opsiDipilih, labelOpsi
+            });
+        }
+        updateKeranjang();
+        showToast(`✅ ${nama} ditambahkan ke keranjang`);
+    }
+
+    function updateQty(id, delta) {
+        const item = keranjang.find(k => k.id === id);
+        if (!item) return;
+
+        if (delta > 0) {
+            const menuData = semuaMenuLapak.find(m => m.id === id);
+            const stokTersedia = menuData ? menuData.stok : 0;
+            if (item.qty + 1 > stokTersedia) {
+                showToast(`⚠️ Stok ${item.nama} tidak cukup! Tersisa ${stokTersedia}`, '#d97706');
+                return;
+            }
+        }
+
+        item.qty += delta;
+        if (item.qty <= 0) keranjang = keranjang.filter(k => k.id !== id);
+        updateKeranjang();
+    }
+
+    function updateKeranjang() {
+        const container = document.getElementById('keranjang-items');
+        const totalEl = document.getElementById('keranjang-total');
+        const countEl = document.getElementById('keranjang-count');
+
+        const totalItem = keranjang.reduce((s, k) => s + k.qty, 0);
+        countEl.textContent = totalItem;
+
+        if (keranjang.length === 0) {
+            container.innerHTML = '<div class="keranjang-empty">Keranjang masih kosong</div>';
+            totalEl.style.display = 'none';
+            return;
+        }
+
+       container.innerHTML = keranjang.map(k => `
+            <div class="keranjang-item">
+                <div class="keranjang-item-name">
+                    ${k.nama}
+                    ${k.labelOpsi ? `<div style="font-size:10px;color:#aaa;margin-top:2px">${k.labelOpsi}</div>` : ''}
+                </div>
+                <div class="keranjang-item-qty">
+                    <button class="qty-btn" onclick="updateQty(${k.id}, -1)">−</button>
+                    <span>${k.qty}</span>
+                    <button class="qty-btn" onclick="updateQty(${k.id}, 1)">+</button>
+                </div>
+                <div class="keranjang-item-harga">${formatRupiah(k.harga * k.qty)}</div>
+            </div>
+        `).join('');
+
+        const total = keranjang.reduce((s, k) => s + k.harga * k.qty, 0);
+        document.getElementById('subtotal').textContent = formatRupiah(total);
+        document.getElementById('grand-total').textContent = formatRupiah(total);
+        totalEl.style.display = 'block';
+    }
+
+    // CHECKOUT
+    async function checkout() {
+    if (keranjang.length === 0) return;
+    const total = keranjang.reduce((s, k) => s + k.harga * k.qty, 0);
+
+    // Kalau QRIS, tampilkan QR dulu sebelum order
+    if (metodeBayar === 'qris') {
+        tampilkanQRIS(total);
+        return;
+    }
+
+    // Cash langsung proses
+    await prosesOrder(total);
+}
+
+async function prosesOrder(total) {
+    try {
+        const res = await fetch(`${API}/orders`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: user.id,
+                lapak_id: lapakAktif,
+                items: keranjang.map(k => ({
+                    menu_id: k.id,
+                    jumlah: k.qty,
+                    harga_satuan: k.harga,
+                    opsi: k.opsi || []
+                })),
+                total: total,
+                catatan: document.getElementById('catatan').value,
+                metode_bayar: metodeBayar
+            })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+            const itemsStruk = [...keranjang];
+            const catatanStruk = document.getElementById('catatan').value;
+
+            keranjang = [];
+            updateKeranjang();
+            document.getElementById('catatan').value = '';
+            pilihMetode('cash');
+
+            // Tampilkan struk
+            tampilkanStruk(data.order_id, data.nomor_antrian, total, itemsStruk, catatanStruk, metodeBayar);
+            loadMenu();
+        } else {
+            showToast('❌ ' + (data.error || 'Gagal memesan'), '#dc2626');
+        }
+    } catch (e) {
+        showToast('❌ Tidak bisa terhubung ke server!', '#dc2626');
+    }
+}
+
+    // RIWAYAT
+    async function loadRiwayat() {
+        try {
+            const res = await fetch(`${API}/orders/user/${user.id}`);
+            const orders = await res.json();
+            const grid = document.getElementById('riwayat-grid');
+
+            if (orders.length === 0) {
+                grid.innerHTML = '<p style="color:#aaa">Belum ada pesanan</p>';
+                return;
+            }
+
+            grid.innerHTML = orders.map(o => `
+                <div class="riwayat-card">
+                    <div class="riwayat-header">
+                        <div>
+                            <div style="font-weight:600;font-size:14px">Order #${o.id}</div>
+                            <div style="font-size:12px;color:#888">${o.created_at}</div>
+                        </div>
+                        <span class="status-badge status-${o.status}">${o.status}</span>
+                    </div>
+                    <div style="font-size:13px;color:#555;margin-bottom:8px">${o.catatan || 'Tidak ada catatan'}</div>
+                    <div style="font-weight:700;color:#667eea">${formatRupiah(o.total)}</div>
+                </div>
+            `).join('');
+        } catch (e) {
+            document.getElementById('riwayat-grid').innerHTML = '<p style="color:red">Gagal memuat riwayat</p>';
+        }
+    }
+
+let metodeBayar = 'cash';
+
+function pilihMetode(metode) {
+    metodeBayar = metode;
+    const cash = document.getElementById('pilih-cash');
+    const qris = document.getElementById('pilih-qris');
+
+    if (metode === 'cash') {
+        cash.style.background = '#667eea';
+        cash.style.color = 'white';
+        cash.style.borderColor = '#667eea';
+        qris.style.background = 'white';
+        qris.style.color = '#888';
+        qris.style.borderColor = '#eee';
+    } else {
+        qris.style.background = '#667eea';
+        qris.style.color = 'white';
+        qris.style.borderColor = '#667eea';
+        cash.style.background = 'white';
+        cash.style.color = '#888';
+        cash.style.borderColor = '#eee';
+    }
+}
+
+// ===== QRIS CHECKOUT =====
+let totalQRIS = 0;
+let timerQRISCheckout = null;
+
+function tampilkanQRIS(total) {
+    totalQRIS = total;
+    document.getElementById('qris-checkout-total').textContent = formatRupiah(total);
+
+    // Timer 5 menit
+    let detik = 300;
+    if (timerQRISCheckout) clearInterval(timerQRISCheckout);
+    timerQRISCheckout = setInterval(() => {
+        detik--;
+        const m = String(Math.floor(detik / 60)).padStart(2, '0');
+        const s = String(detik % 60).padStart(2, '0');
+        document.getElementById('qris-checkout-timer').textContent = `⏱ Berlaku: ${m}:${s}`;
+        if (detik <= 0) {
+            clearInterval(timerQRISCheckout);
+            batalQRIS();
+            showToast('⏰ QR kedaluwarsa!', '#d97706');
+        }
+    }, 1000);
+
+    document.getElementById('modal-qris-checkout').classList.add('open');
+}
+
+async function konfirmasiQRIS() {
+    if (timerQRISCheckout) clearInterval(timerQRISCheckout);
+    document.getElementById('modal-qris-checkout').classList.remove('open');
+    await prosesOrder(totalQRIS);
+}
+
+function batalQRIS() {
+    if (timerQRISCheckout) clearInterval(timerQRISCheckout);
+    document.getElementById('modal-qris-checkout').classList.remove('open');
+}
+
+// ===== STRUK =====
+function tampilkanStruk(orderId, nomorAntrian, total, items, catatan, metode) {
+    const now = new Date();
+    const tgl = now.toLocaleDateString('id-ID', {
+        weekday:'long', day:'numeric', month:'long', year:'numeric',
+        hour:'2-digit', minute:'2-digit'
+    });
+
+    document.getElementById('struk-tanggal').textContent = tgl;
+    document.getElementById('struk-order-id').textContent = `#${orderId}`;
+    document.getElementById('struk-nama').textContent = user.nama;
+    document.getElementById('struk-metode').textContent = metode === 'cash' ? '💵 Cash' : '📱 QRIS';
+    document.getElementById('struk-total').textContent = formatRupiah(total);
+    document.getElementById('struk-nomor-antrian').textContent = nomorAntrian || '-';
+
+    // Items
+    document.getElementById('struk-items').innerHTML = items.map(k => `
+        <div class="struk-item" style="flex-direction:column;align-items:stretch">
+            <div style="display:flex;justify-content:space-between">
+                <span class="struk-item-nama">${k.nama}</span>
+                <div style="display:flex;gap:8px">
+                    <span class="struk-item-qty">x${k.qty}</span>
+                    <span class="struk-item-harga">${formatRupiah(k.harga * k.qty)}</span>
+                </div>
+            </div>
+            ${k.labelOpsi ? `
+                <div style="font-size:11px;color:#aaa;font-style:italic;margin-top:2px">
+                    📝 ${k.labelOpsi}
+                </div>` : ''}
+        </div>
+    `).join('');
+
+    // Catatan
+    if (catatan) {
+        document.getElementById('struk-catatan-box').style.display = 'block';
+        document.getElementById('struk-catatan').textContent = catatan;
+    } else {
+        document.getElementById('struk-catatan-box').style.display = 'none';
+    }
+
+    document.getElementById('modal-struk').classList.add('open');
+}
+
+function tutupStruk() {
+    document.getElementById('modal-struk').classList.remove('open');
+    // Tampilkan nomor antrian juga
+    const nomor = document.getElementById('struk-nomor-antrian').textContent;
+    if (nomor && nomor !== '-') {
+        tampilkanNomorAntrian(nomor);
+    }
+}
+
+function printStruk() {
+    window.print();
+}
+
+// ===== RATING =====
+let bintangDipilih = 0;
+
+function pilihBintang(n) {
+    bintangDipilih = n;
+    const bintangs = document.querySelectorAll('#bintang-input span');
+    bintangs.forEach((b, i) => {
+        b.classList.toggle('aktif', i < n);
+    });
+}
+
+async function bukaRating(menuId, menuNama) {
+    document.getElementById('rating-menu-id').value = menuId;
+    document.getElementById('rating-menu-nama').textContent = '⭐ ' + menuNama;
+    document.getElementById('input-ulasan').value = '';
+    bintangDipilih = 0;
+
+    // Reset bintang tampilan
+    document.querySelectorAll('#bintang-input span').forEach(b => b.classList.remove('aktif'));
+
+    // Cek rating user sebelumnya
+    const cekRes = await fetch(`${API}/rating/user/${user.id}/menu/${menuId}`);
+    const existing = await cekRes.json();
+    if (existing && existing.bintang) {
+        pilihBintang(existing.bintang);
+        document.getElementById('input-ulasan').value = existing.ulasan || '';
+    }
+
+    // Load semua rating menu ini
+    const res = await fetch(`${API}/rating/menu/${menuId}`);
+    const data = await res.json();
+
+    // Tampilkan rata-rata
+    document.getElementById('avg-angka').textContent = data.rata_rata || '0';
+    document.getElementById('avg-bintang').textContent =
+        '⭐'.repeat(Math.round(data.rata_rata)) + '☆'.repeat(5 - Math.round(data.rata_rata));
+    document.getElementById('avg-total').textContent = `${data.total} ulasan`;
+
+    // Tampilkan list ulasan
+    const list = document.getElementById('rating-list');
+    if (data.ratings.length === 0) {
+        list.innerHTML = '<p style="color:#aaa;font-size:13px;text-align:center;margin-top:10px">Belum ada ulasan</p>';
+    } else {
+        list.innerHTML = '<div style="font-weight:600;font-size:13px;margin:10px 0 5px">Ulasan Pembeli:</div>' +
+            data.ratings.map(r => `
+                <div class="rating-item">
+                    <div class="rating-item-header">
+                        <span class="rating-item-nama">${r.nama_user}</span>
+                        <span class="rating-item-tgl">${r.created_at?.split('T')[0] || ''}</span>
+                    </div>
+                    <div class="rating-item-bintang">${'⭐'.repeat(r.bintang)}</div>
+                    ${r.ulasan ? `<div class="rating-item-ulasan">${r.ulasan}</div>` : ''}
+                </div>
+            `).join('');
+    }
+
+    document.getElementById('modal-rating').classList.add('open');
+}
+
+async function kirimRating() {
+    if (bintangDipilih === 0) {
+        showToast('⚠️ Pilih bintang dulu!', '#d97706');
+        return;
+    }
+    const menuId = document.getElementById('rating-menu-id').value;
+    const ulasan = document.getElementById('input-ulasan').value;
+
+    try {
+        const res = await fetch(`${API}/rating`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: user.id,
+                menu_id: Number(menuId),
+                bintang: bintangDipilih,
+                ulasan: ulasan
+            })
+        });
+        if (res.ok) {
+            showToast('✅ Rating berhasil dikirim!', '#16a34a');
+            tutupModalRating();
+            loadMenu();
+        }
+    } catch (e) {
+        showToast('❌ Gagal kirim rating', '#dc2626');
+    }
+}
+
+function tutupModalRating() {
+    document.getElementById('modal-rating').classList.remove('open');
+}
+
+// ===== QRIS TOP UP =====
+let nominalDipilih = 0;
+let timerQRIS = null;
+
+function bukaQRIS() {
+    nominalDipilih = 0;
+    document.getElementById('input-nominal-custom').value = '';
+    document.querySelectorAll('.nominal-btn').forEach(b => b.classList.remove('aktif'));
+    document.getElementById('step-nominal').style.display = 'block';
+    document.getElementById('step-qris').style.display = 'none';
+    document.getElementById('modal-qris').classList.add('open');
+}
+
+function pilihNominal(nominal) {
+    nominalDipilih = nominal;
+    document.getElementById('input-nominal-custom').value = '';
+    document.querySelectorAll('.nominal-btn').forEach(b => {
+        b.classList.toggle('aktif', parseInt(b.textContent.replace(/\D/g,'')) === nominal ||
+            b.onclick.toString().includes(nominal));
+    });
+}
+
+function highlightNominal(val) {
+    nominalDipilih = 0;
+    document.querySelectorAll('.nominal-btn').forEach(b => b.classList.remove('aktif'));
+}
+
+function lanjutQRIS() {
+    const custom = parseInt(document.getElementById('input-nominal-custom').value);
+    if (custom > 0) nominalDipilih = custom;
+
+    if (!nominalDipilih || nominalDipilih < 5000) {
+        showToast('⚠️ Minimal top up Rp 5.000', '#d97706');
+        return;
+    }
+
+    document.getElementById('qris-amount-display').textContent = formatRupiah(nominalDipilih);
+    document.getElementById('step-nominal').style.display = 'none';
+    document.getElementById('step-qris').style.display = 'flex';
+
+    // Mulai timer 5 menit
+    let detik = 300;
+    if (timerQRIS) clearInterval(timerQRIS);
+    timerQRIS = setInterval(() => {
+        detik--;
+        const m = String(Math.floor(detik / 60)).padStart(2, '0');
+        const s = String(detik % 60).padStart(2, '0');
+        document.getElementById('qris-timer').textContent = `⏱ Berlaku: ${m}:${s}`;
+        if (detik <= 0) {
+            clearInterval(timerQRIS);
+            showToast('⏰ QR kedaluwarsa! Silakan ulangi.', '#d97706');
+            tutupQRIS();
+        }
+    }, 1000);
+}
+
+function kembaliNominal() {
+    if (timerQRIS) clearInterval(timerQRIS);
+    document.getElementById('step-nominal').style.display = 'block';
+    document.getElementById('step-qris').style.display = 'none';
+}
+
+async function konfirmasiTopUp() {
+    if (timerQRIS) clearInterval(timerQRIS);
+    try {
+        const res = await fetch(`${API}/users/${user.id}/topup`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ jumlah: nominalDipilih })
+        });
+        if (res.ok) {
+            user.saldo = parseFloat(user.saldo) + nominalDipilih;
+            localStorage.setItem('user', JSON.stringify(user));
+            document.getElementById('saldo-display').textContent = formatRupiah(user.saldo);
+            tutupQRIS();
+            showToast(`✅ Top up ${formatRupiah(nominalDipilih)} berhasil!`, '#16a34a');
+        }
+    } catch (e) {
+        showToast('❌ Gagal top up', '#dc2626');
+    }
+}
+
+function tutupQRIS() {
+    if (timerQRIS) clearInterval(timerQRIS);
+    document.getElementById('modal-qris').classList.remove('open');
+}
+
+// ===== PROFIL =====
+function loadProfil() {
+    document.getElementById('profil-nama-display').textContent = user.nama;
+    document.getElementById('profil-email-display').textContent = user.email;
+    document.getElementById('profil-saldo-display').textContent = formatRupiah(user.saldo);
+    document.getElementById('input-profil-nama').value = user.nama;
+    document.getElementById('input-profil-email').value = user.email;
+    loadRiwayatSaldo();
+}
+
+async function simpanProfil() {
+    const nama = document.getElementById('input-profil-nama').value;
+    const email = document.getElementById('input-profil-email').value;
+
+    if (!nama || !email) {
+        showToast('⚠️ Nama dan email wajib diisi!', '#d97706');
+        return;
+    }
+
+    try {
+        const res = await fetch(`${API}/users/${user.id}/profil`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nama, email })
+        });
+        if (res.ok) {
+            user.nama = nama;
+            user.email = email;
+            localStorage.setItem('user', JSON.stringify(user));
+            document.getElementById('user-nama').textContent = nama;
+            loadProfil();
+            showToast('✅ Profil berhasil diupdate!', '#16a34a');
+        }
+    } catch (e) {
+        showToast('❌ Gagal update profil', '#dc2626');
+    }
+}
+
+async function gantiPassword() {
+    const lama = document.getElementById('input-pw-lama').value;
+    const baru = document.getElementById('input-pw-baru').value;
+    const konfirm = document.getElementById('input-pw-konfirm').value;
+
+    if (!lama || !baru || !konfirm) {
+        showToast('⚠️ Semua field wajib diisi!', '#d97706');
+        return;
+    }
+    if (baru !== konfirm) {
+        showToast('❌ Password baru tidak cocok!', '#dc2626');
+        return;
+    }
+    if (baru.length < 5) {
+        showToast('⚠️ Password minimal 5 karakter!', '#d97706');
+        return;
+    }
+
+    try {
+        const res = await fetch(`${API}/users/${user.id}/password`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password_lama: lama, password_baru: baru })
+        });
+        const data = await res.json();
+        if (res.ok) {
+            showToast('✅ Password berhasil diganti!', '#16a34a');
+            document.getElementById('input-pw-lama').value = '';
+            document.getElementById('input-pw-baru').value = '';
+            document.getElementById('input-pw-konfirm').value = '';
+        } else {
+            showToast('❌ ' + data.error, '#dc2626');
+        }
+    } catch (e) {
+        showToast('❌ Gagal ganti password', '#dc2626');
+    }
+}
+
+async function loadRiwayatSaldo() {
+    try {
+        const res = await fetch(`${API}/users/${user.id}/riwayat-saldo`);
+        const riwayat = await res.json();
+        const container = document.getElementById('riwayat-saldo-list');
+
+        if (riwayat.length === 0) {
+            container.innerHTML = '<p style="color:#aaa;font-size:13px">Belum ada transaksi</p>';
+            return;
+        }
+
+        container.innerHTML = riwayat.slice(0, 10).map(r => `
+            <div class="riwayat-saldo-item">
+                <div>
+                    <div class="${r.tipe === 'topup' ? 'tipe-topup' : 'tipe-pembayaran'}">
+                        ${r.tipe === 'topup' ? '⬆️ Top Up' : '⬇️ Pembayaran'}
+                    </div>
+                    <div style="color:#888;font-size:11px">${r.keterangan || '-'}</div>
+                    <div style="color:#aaa;font-size:11px">${r.created_at?.split('T')[0] || ''}</div>
+                </div>
+                <div class="${r.tipe === 'topup' ? 'tipe-topup' : 'tipe-pembayaran'}">
+                    ${r.tipe === 'topup' ? '+' : '-'}${formatRupiah(r.jumlah)}
+                </div>
+            </div>
+        `).join('');
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+// ===== ANTRIAN =====
+function tampilkanNomorAntrian(nomor) {
+    document.getElementById('antrian-nomor-display').textContent = nomor;
+    document.getElementById('antrian-popup').classList.add('open');
+}
+
+function tutupAntrianPopup() {
+    document.getElementById('antrian-popup').classList.remove('open');
+}
+
+// ===== DROPDOWN NAVBAR =====
+function toggleDropdown(tipe) {
+    const notif = document.getElementById('dropdown-notif');
+    const profil = document.getElementById('dropdown-profil');
+
+    if (tipe === 'notif') {
+        const isOpen = notif.style.display === 'block';
+        notif.style.display = isOpen ? 'none' : 'block';
+        profil.style.display = 'none';
+        if (!isOpen) loadNotifDropdown();
+    } else {
+        const isOpen = profil.style.display === 'block';
+        profil.style.display = isOpen ? 'none' : 'block';
+        notif.style.display = 'none';
+        if (!isOpen) {
+            document.getElementById('dp-nama').textContent = user.nama;
+            document.getElementById('dp-email').textContent = user.email;
+            document.getElementById('dp-input-nama').value = user.nama;
+            document.getElementById('dp-input-email').value = user.email;
+        }
+    }
+}
+
+// Tutup dropdown kalau klik di luar
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.navbar-right')) {
+        document.getElementById('dropdown-notif').style.display = 'none';
+        document.getElementById('dropdown-profil').style.display = 'none';
+    }
+});
+
+async function loadNotifDropdown() {
+    try {
+        const res = await fetch(`${API}/orders/user/${user.id}`);
+        const orders = await res.json();
+        const container = document.getElementById('notif-dropdown-list');
+
+        if (orders.length === 0) {
+            container.innerHTML = '<p style="color:#aaa;font-size:13px;text-align:center;padding:20px">Belum ada pesanan</p>';
+            return;
+        }
+
+        const warna = {
+            'menunggu': '#d97706', 'diproses': '#2563eb',
+            'siap': '#16a34a', 'selesai': '#6b7280', 'dibatalkan': '#dc2626'
+        };
+
+        container.innerHTML = orders.slice(0, 8).map(o => `
+            <div style="padding:10px;border-radius:10px;margin-bottom:6px;
+                background:#f8f9fa;border-left:3px solid ${warna[o.status] || '#667eea'}">
+                <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+                    <span style="font-weight:600;font-size:13px">Order #${o.id}</span>
+                    <span style="font-size:11px;padding:2px 8px;border-radius:8px;
+                        background:${warna[o.status]}22;color:${warna[o.status]};font-weight:600">
+                        ${o.status}
+                    </span>
+                </div>
+                <div style="font-size:12px;color:#888">${formatRupiah(o.total)} · ${o.metode_bayar?.toUpperCase()}</div>
+                <div style="font-size:11px;color:#aaa;margin-top:2px">${String(o.created_at).slice(0,16)}</div>
+            </div>
+        `).join('');
+    } catch(e) {}
+}
+
+async function simpanProfilDropdown() {
+    const nama = document.getElementById('dp-input-nama').value;
+    const email = document.getElementById('dp-input-email').value;
+    if (!nama) { showToast('⚠️ Nama wajib diisi!', '#d97706'); return; }
+    try {
+        const res = await fetch(`${API}/users/${user.id}/profil`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nama, email })
+        });
+        const data = await res.json();
+        if (res.ok) {
+            user.nama = nama;
+            user.email = email;
+            localStorage.setItem('user', JSON.stringify(user));
+            document.getElementById('user-nama').textContent = nama;
+            document.getElementById('dp-nama').textContent = nama;
+            document.getElementById('dp-email').textContent = email;
+            showToast('✅ Profil diupdate!', '#16a34a');
+        } else {
+            showToast('❌ ' + data.error, '#dc2626');
+        }
+    } catch(e) { showToast('❌ Gagal update profil', '#dc2626'); }
+}
+
+async function gantiPasswordDropdown() {
+    const lama = document.getElementById('dp-pw-lama').value;
+    const baru = document.getElementById('dp-pw-baru').value;
+    const konfirm = document.getElementById('dp-pw-konfirm').value;
+    if (!lama || !baru || !konfirm) { showToast('⚠️ Semua field wajib diisi!', '#d97706'); return; }
+    if (baru !== konfirm) { showToast('❌ Password baru tidak cocok!', '#dc2626'); return; }
+    if (baru.length < 5) { showToast('⚠️ Minimal 5 karakter!', '#d97706'); return; }
+    try {
+        const res = await fetch(`${API}/users/${user.id}/password`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password_lama: lama, password_baru: baru })
+        });
+        const data = await res.json();
+        if (res.ok) {
+            showToast('✅ Password berhasil diganti!', '#16a34a');
+            document.getElementById('dp-pw-lama').value = '';
+            document.getElementById('dp-pw-baru').value = '';
+            document.getElementById('dp-pw-konfirm').value = '';
+        } else {
+            showToast('❌ ' + data.error, '#dc2626');
+        }
+    } catch(e) { showToast('❌ Gagal ganti password', '#dc2626'); }
+}
+
+// ===== LAPAK =====
+async function loadLapak() {
+    try {
+        const res = await fetch(`${API}/lapak`);
+        const lapaks = await res.json();
+        const grid = document.getElementById('lapak-grid');
+
+        if (lapaks.length === 0) {
+            grid.innerHTML = '<p style="color:#aaa">Belum ada lapak tersedia</p>';
+            return;
+        }
+
+        grid.innerHTML = `<div class="lapak-section-title">Tersedia ${lapaks.length} lapak</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">` +
+        lapaks.map((l, i) => `
+            <div class="lapak-card" onclick="pilihLapak(${l.id}, '${l.nama_lapak}', '${l.deskripsi || ''}')">
+                <div class="lapak-card-img">
+    ${l.foto ?
+        `<img src="http://localhost:5000/api/foto/${l.foto}"
+            style="width:100%;height:100%;object-fit:cover"
+            onerror="this.parentElement.innerHTML='${lapakEmoji[i % lapakEmoji.length]}'">` :
+        lapakEmoji[i % lapakEmoji.length]
+    }
+</div>
+                <div class="lapak-card-body">
+                    <h3>${l.nama_lapak}</h3>
+                    <div class="desc">${l.deskripsi || 'Makanan lezat siap disajikan'}</div>
+                    <div class="lapak-card-footer">
+                        <span class="lapak-menu-count">🍽️ ${l.total_menu} menu</span>
+                        <span class="lapak-status ${l.buka ? 'status-buka' : 'status-tutup'}">
+                            ${l.buka ? 'Buka' : 'Tutup'}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        `).join('') + `</div>`;
+    } catch(e) {
+        console.error(e);
+    }
+}
+
+async function pilihLapak(id, nama, desc) {
+    lapakAktif = id;
+    keranjang = [];
+    updateKeranjang();
+
+    document.getElementById('lapak-nama-display').textContent = nama;
+    document.getElementById('lapak-desc-display').textContent = desc || '';
+    document.getElementById('lapak-emoji').textContent =
+        lapakEmoji[id % lapakEmoji.length] || '🏪';
+
+    document.getElementById('view-lapak').style.display = 'none';
+    document.getElementById('view-menu').style.display = 'block';
+
+    // Reset kategori
+    const filter = document.getElementById('kategori-filter');
+    filter.innerHTML = '<button class="kategori-btn active" onclick="filterKategori(0, this)">Semua</button>';
+
+    await loadMenuLapak(id);
+    await loadKategori();
+}
+
+function kembaliLapak() {
+    lapakAktif = null;
+    keranjang = [];
+    updateKeranjang();
+    document.getElementById('view-lapak').style.display = 'block';
+    document.getElementById('view-menu').style.display = 'none';
+}
+
+async function loadMenuLapak(lapakId) {
+    try {
+        const res = await fetch(`${API}/lapak/${lapakId}/menu`);
+        semuaMenuLapak = await res.json();
+        tampilkanMenu(semuaMenuLapak);
+    } catch(e) {
+        document.getElementById('menu-grid').innerHTML = '<p style="color:red">Gagal memuat menu!</p>';
+    }
+}
+
+// ===== OPSI MENU PEMBELI =====
+    let opsiMenuAktif = { id: null, nama: '', harga: 0, grups: [] };
+
+    function bukaModalOpsiPembeli(id, nama, harga, grups) {
+        opsiMenuAktif = { id, nama, harga, grups };
+        document.getElementById('opsi-menu-nama-pembeli').textContent = nama;
+        document.getElementById('opsi-menu-harga-base').textContent = formatRupiah(harga);
+
+        const container = document.getElementById('opsi-grup-container');
+        container.innerHTML = grups.map(g => `
+            <div class="opsi-grup">
+                <div class="opsi-grup-nama">
+                    ${g.nama}
+                    ${g.wajib ? '<span style="background:#fee2e2;color:#dc2626;font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px">Wajib</span>' : '<span style="font-size:11px;color:#aaa;font-weight:400">(opsional)</span>'}
+                </div>
+                <div class="opsi-pilihan-list">
+                    ${g.pilihan.map(p => `
+                        <label class="opsi-pilihan-item ${p.stok === 0 ? 'habis' : ''}"
+                            id="label-pilihan-${p.id}"
+                            style="${p.stok === 0 ? 'opacity:0.5;cursor:not-allowed' : ''}">
+                            ${g.tipe === 'radio' ?
+                                `<input type="radio" name="opsi-grup-${g.id}"
+                                    id="cb-pilihan-${p.id}"
+                                    value="${p.id}" data-nama="${p.nama}"
+                                    data-harga="${p.harga_tambahan}"
+                                    data-grup="${g.id}"
+                                    ${p.stok === 0 ? 'disabled' : ''}
+                                    onchange="updateTotalOpsi()">` :
+                                `<input type="checkbox"
+                                    id="cb-pilihan-${p.id}"
+                                    value="${p.id}" data-nama="${p.nama}"
+                                    data-harga="${p.harga_tambahan}"
+                                    data-grup="${g.id}"
+                                    ${p.stok === 0 ? 'disabled' : ''}
+                                    onchange="updateTotalOpsi()">`
+                            }
+                            <span class="opsi-pilihan-nama">${p.nama}</span>
+                            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+                                <span class="opsi-pilihan-harga">
+                                    ${p.harga_tambahan > 0 ? '+' + formatRupiah(p.harga_tambahan) : 'Gratis'}
+                                </span>
+                                ${p.stok !== null ?
+                                    `<span style="font-size:10px;color:${p.stok === 0 ? '#dc2626' : '#aaa'}">
+                                        ${p.stok === 0 ? '❌ Habis' : `stok: ${p.stok}`}
+                                    </span>` : ''}
+                            </div>
+                        </label>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('modal-opsi-pembeli').classList.add('open');
+        updateTotalOpsi();
+    }
+
+    function updateTotalOpsi() {
+        // Ambil semua input yang tercheck (checkbox dan radio)
+        const checked = document.querySelectorAll(
+            '#opsi-grup-container input[type="checkbox"]:checked, #opsi-grup-container input[type="radio"]:checked'
+        );
+        const totalTambahan = Array.from(checked).reduce((s, cb) => s + Number(cb.dataset.harga), 0);
+        const total = opsiMenuAktif.harga + totalTambahan;
+
+        document.getElementById('btn-konfirmasi-opsi').textContent =
+            `Tambah ke Keranjang — ${formatRupiah(total)}`;
+
+        // Update style item yang dipilih
+        document.querySelectorAll('.opsi-pilihan-item').forEach(label => {
+            const input = label.querySelector('input');
+            if (input) label.classList.toggle('dipilih', input.checked);
+        });
+    }
+
+    function tutupModalOpsiPembeli() {
+        document.getElementById('modal-opsi-pembeli').classList.remove('open');
+    }
+
+    function konfirmasiOpsiPembeli() {
+        const checkboxes = document.querySelectorAll(
+            '#opsi-grup-container input[type="checkbox"]:checked, #opsi-grup-container input[type="radio"]:checked'
+        );
+
+        // Cek apakah semua grup wajib sudah dipilih
+        for (const g of opsiMenuAktif.grups) {
+            if (g.wajib) {
+                const adaPilihan = Array.from(checkboxes).some(cb => cb.dataset.grup == g.id);
+                if (!adaPilihan) {
+                    showToast(`⚠️ Pilih opsi "${g.nama}" dulu!`, '#d97706');
+                    return;
+                }
+            }
+        }
+
+        const opsiDipilih = Array.from(checkboxes).map(cb => ({
+            id: Number(cb.value),
+            nama: cb.dataset.nama,
+            harga_tambahan: Number(cb.dataset.harga)
+        }));
+
+        tutupModalOpsiPembeli();
+        masukKeranjang(opsiMenuAktif.id, opsiMenuAktif.nama, opsiMenuAktif.harga, opsiDipilih);
+    }
+
+// Init
+loadLapak();
+initNotifikasi();
+
+function initNotifikasi() {
+    const evtSource = new EventSource(`${API}/notif/${user.id}`);
+
+    evtSource.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+
+        // Skip ping dan connected
+        if (data.type === 'ping' || data.type === 'connected') return;
+
+        if (data.type === 'status_update') {
+            // Tampilkan notifikasi popup
+            tampilkanNotifPopup(data.pesan, data.status);
+
+            // Kalau lagi di halaman riwayat, refresh otomatis
+            if (document.getElementById('page-riwayat').classList.contains('active')) {
+                loadRiwayat();
+            }
+        }
+    };
+
+    evtSource.onerror = function() {
+        // Reconnect otomatis kalau putus (browser handle sendiri)
+        console.log('Koneksi notifikasi terputus, mencoba reconnect...');
+    };
+}
+
+function tampilkanNotifPopup(pesan, status) {
+    // Hapus popup lama kalau ada
+    const existing = document.getElementById('notif-popup');
+    if (existing) existing.remove();
+
+    const warna = {
+        'diproses': '#2563eb',
+        'siap': '#16a34a',
+        'selesai': '#6b7280',
+        'dibatalkan': '#dc2626',
+        'menunggu': '#d97706'
+    };
+
+    const popup = document.createElement('div');
+    popup.id = 'notif-popup';
+    popup.style.cssText = `
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: white;
+        border-left: 4px solid ${warna[status] || '#667eea'};
+        border-radius: 10px;
+        padding: 15px 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        z-index: 9999;
+        max-width: 300px;
+        animation: slideInRight 0.3s ease;
+    `;
+    popup.innerHTML = `
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px">🔔 Update Pesanan</div>
+        <div style="font-size:13px;color:#555">${pesan}</div>
+    `;
+    document.body.appendChild(popup);
+
+    // Hilang otomatis setelah 5 detik
+    setTimeout(() => {
+        popup.style.opacity = '0';
+        popup.style.transition = 'opacity 0.3s';
+        setTimeout(() => popup.remove(), 300);
+    }, 5000);
+}
+</script>
+</body>
+</html>
