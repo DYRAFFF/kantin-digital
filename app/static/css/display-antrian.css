@@ -1,0 +1,189 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    min-height: 100vh;
+    color: white;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr 340px;
+    gap: 0;
+}
+
+/* HEADER */
+.header {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.2);
+}
+
+.header-left h1 { font-size: 22px; font-weight: 700; }
+.header-left p { font-size: 13px; opacity: 0.5; margin-top: 2px; }
+.header-right { font-size: 36px; font-weight: 300; opacity: 0.6; }
+
+/* MAIN DISPLAY */
+.main-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    min-height: 400px;
+}
+
+.label-dipanggil {
+    font-size: 14px;
+    opacity: 0.5;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.nomor-besar {
+    font-size: 140px;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #667eea, #a78bfa, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    min-width: 350px;
+    text-align: center;
+}
+
+.nomor-besar.animate {
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.nama-pembeli {
+    font-size: 26px;
+    font-weight: 600;
+    margin-top: 12px;
+    opacity: 0.9;
+}
+
+.silakan-text {
+    font-size: 15px;
+    opacity: 0.5;
+    margin-top: 6px;
+    letter-spacing: 1px;
+}
+
+/* ANTRIAN MENUNGGU */
+.sidebar {
+    background: rgba(0,0,0,0.3);
+    border-left: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar-title {
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.antrian-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.antrian-list::-webkit-scrollbar { width: 4px; }
+.antrian-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }
+
+.antrian-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s;
+}
+
+.antrian-item.dipanggil {
+    background: rgba(102,126,234,0.2);
+    border-color: rgba(102,126,234,0.4);
+}
+
+.antrian-item.selesai {
+    opacity: 0.4;
+}
+
+.antrian-nomor-kecil {
+    font-size: 20px;
+    font-weight: 800;
+    color: #a78bfa;
+    min-width: 60px;
+}
+
+.antrian-info { flex: 1; }
+.antrian-info .nama { font-size: 13px; font-weight: 600; }
+.antrian-info .waktu { font-size: 11px; opacity: 0.4; margin-top: 2px; }
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dot-menunggu { background: #fde68a; }
+.dot-diproses { background: #93c5fd; }
+.dot-siap, .dot-dipanggil { background: #86efac; animation: blink 1s infinite; }
+.dot-selesai { background: #6b7280; }
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+/* FOOTER */
+.footer {
+    grid-column: 1 / -1;
+    padding: 12px 30px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    opacity: 0.4;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    opacity: 0.3;
+    padding: 40px 20px;
+}
+
+.empty-state .icon { font-size: 40px; margin-bottom: 10px; }
+.empty-state p { font-size: 13px; }
+
+/* NOMOR BESAR KOSONG */
+.nomor-placeholder {
+    font-size: 140px;
+    font-weight: 900;
+    opacity: 0.1;
+    text-align: center;
+}

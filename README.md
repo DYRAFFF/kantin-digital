@@ -73,6 +73,7 @@ Aplikasi ini menggunakan arsitektur **Flask Blueprints** pada sisi backend, **My
 
 ```text
 kantin-digital/
+├── .gitattributes                # Konfigurasi deteksi bahasa GitHub Linguist
 ├── .gitignore                    # Daftar file/folder yang diabaikan Git (venv, __pycache__, dll.)
 ├── requirements.txt              # Daftar dependensi Python project
 ├── run.py                        # Entry point server Flask (port 5000, threaded=True)
@@ -94,6 +95,8 @@ kantin-digital/
     │   ├── laporan.py            # Export laporan ke Excel (.xlsx) dan PDF (.pdf)
     │   └── upload.py             # Upload & serving foto menu dan lapak
     ├── static/
+    │   ├── css/                  # Stylesheet halaman (login, mahasiswa, penjual, admin, display)
+    │   ├── js/                   # Script JavaScript halaman & koneksi API/SSE
     │   └── uploads/              # Penyimpanan file gambar menu & lapak
     ├── login.html                # Halaman login & registrasi mahasiswa
     ├── register-penjual.html     # Halaman registrasi penjual dengan kode invite
